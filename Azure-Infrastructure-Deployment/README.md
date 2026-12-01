@@ -18,7 +18,11 @@ deployments.
 
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1326).png)
 
+>Step 6: Fixed the inconsistencies and ran the code again, and the were no inconsistencies this time around.
+
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1327).png)
+
+>Step 7: Ran 'terraform apply' and reviewed my execution plan to check what terraform will create, change or destroy.
 
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1328).png)
 
