@@ -5,6 +5,10 @@ deployment and configuration of virtual networks, subnets, virtual machines and
 network security groups, ensuring consistent, secure and repeatable infrastructure 
 deployments. 
 
+>Step 1: I started by identifying the infrastructure that i need for my project(eg. A Resource Group, Virtual Network, Subnet, Network Interface, Virtual Machine).
+>Step 2: Wrote the code for my infrastructure and stored it on main.tf.
+
+>Step 3: Installed the plugins terraform needs to manage our infrastructure below.
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1325).png)
 
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1326).png)
