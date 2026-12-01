@@ -12,6 +12,8 @@ deployments.
 >Step 3: Installed the plugins terraform needs to manage our infrastructure below.
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1325).png)
 
+>Used 'fmt' to Format my terraform for consistency
+
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1326).png)
 
 ![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1327).png)
