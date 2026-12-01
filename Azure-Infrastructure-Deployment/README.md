@@ -4,3 +4,19 @@
 deployment and configuration of virtual networks, subnets, virtual machines and 
 network security groups, ensuring consistent, secure and repeatable infrastructure 
 deployments. 
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1325).png)
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1326).png)
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1327).png)
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1328).png)
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1329).png)
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1330).png)
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1331).png)
+
+![image alt](https://github.com/netshiombozwothe/My-Azure-Projects/blob/81961655a1c50517012b45cde50052bba7972c84/Azure-Infrastructure-Deployment/Screenshot%20(1332).png)
