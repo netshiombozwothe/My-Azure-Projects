@@ -6,6 +6,7 @@ network security groups, ensuring consistent, secure and repeatable infrastructu
 deployments. 
 
 >Step 1: I started by identifying the infrastructure that i need for my project(eg. A Resource Group, Virtual Network, Subnet, Network Interface, Virtual Machine).
+
 >Step 2: Wrote the code for my infrastructure and stored it on main.tf.
 
 >Step 3: Installed the plugins terraform needs to manage our infrastructure below.
