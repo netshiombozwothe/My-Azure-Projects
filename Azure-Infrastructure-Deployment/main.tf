@@ -1,13 +1,11 @@
-# Configure the Azure provider
 terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.0.2"
+      version = ">= 3.0.02"
     }
   }
-
-  required_version = ">= 1.1.0"
+  required_version = ">= 1.0.0"
 }
 
 provider "azurerm" {
@@ -18,58 +16,127 @@ resource "azurerm_resource_group" "rg" {
   name     = "testing-rg"
   location = "southafricanorth"
 
-}
-
-resource "azurerm_virtual_network" "vnet" {
-  name                = "test-vnet-1"
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
-
-  address_space = ["10.0.0.0/22"]
-}
-
-resource "azurerm_subnet" "subnet" {
-  name                 = "subnet-1"
-  virtual_network_name = azurerm_virtual_network.vnet.name
-  resource_group_name  = azurerm_resource_group.rg.name
-
-  address_prefixes = ["10.0.0.0/25"]
-}
-
-resource "azurerm_network_security_group" "nsg" {
-  name                = "testing-nsg-1"
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
-
-}
-
-resource "azurerm_network_interface" "nic" {
-  name                = "nic-1"
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
-
-  ip_configuration {
-    name                          = "private-ip-1"
-    subnet_id                     = azurerm_subnet.subnet.id
-    private_ip_address_allocation = "Static"
-    private_ip_address            = "10.0.0.10"
+  lifecycle {
+    prevent_destroy = true
   }
 }
 
-resource "azurerm_linux_virtual_machine" "vm" {
-  name                = "testing-vm1"
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
+resource "azurerm_resource_group" "rg1" {
+  name     = "rg1"
+  location = "southafricanorth"
+}
 
-  size = "Standard_D2als_v7"
+resource "azurerm_virtual_network" "vnet1" {
+  resource_group_name = azurerm_resource_group.rg1.name
+  location            = azurerm_resource_group.rg1.location
 
-  admin_username                  = "azureuser"
-  admin_password                  = "ReplaceWithSecureSecret!"
-  disable_password_authentication = false
+  name          = "vnet1"
+  address_space = ["10.0.0.0/24"]
+}
 
-  network_interface_ids = [
-    azurerm_network_interface.nic.id
-  ]
+resource "azurerm_subnet" "subnet1" {
+  resource_group_name = azurerm_resource_group.rg1.name
+
+  virtual_network_name = azurerm_virtual_network.vnet1.name
+
+  name             = "subnet1"
+  address_prefixes = ["10.0.0.0/26"]
+}
+resource "azurerm_subnet" "subnet2" {
+  resource_group_name = azurerm_resource_group.rg1.name
+
+  virtual_network_name = azurerm_virtual_network.vnet1.name
+
+  name             = "subnet2"
+  address_prefixes = ["10.0.0.128/26"]
+
+}
+resource "azurerm_network_security_group" "nsg1" {
+  name                = "nsg1"
+  resource_group_name = azurerm_resource_group.rg1.name
+  location            = azurerm_resource_group.rg1.location
+}
+resource "azurerm_subnet_network_security_group_association" "subnet1_nsg" {
+  subnet_id                 = azurerm_subnet.subnet1.id
+  network_security_group_id = azurerm_network_security_group.nsg1.id
+}
+
+resource "azurerm_network_security_group" "nsg2" {
+  name                = "nsg2"
+  resource_group_name = azurerm_resource_group.rg1.name
+  location            = azurerm_resource_group.rg1.location
+}
+resource "azurerm_network_interface_security_group_association" "nic2_nsg" {
+  network_interface_id      = azurerm_network_interface.nic2.id
+  network_security_group_id = azurerm_network_security_group.nsg2.id
+}
+
+resource "azurerm_network_interface" "nic1" {
+  resource_group_name = azurerm_resource_group.rg1.name
+  location            = azurerm_resource_group.rg1.location
+
+  name = "nic1"
+
+  ip_configuration {
+    name                          = "private_ip1"
+    subnet_id                     = azurerm_subnet.subnet1.id
+    private_ip_address_allocation = "Static"
+    private_ip_address            = "10.0.0.40"
+  }
+
+}
+resource "azurerm_network_interface" "nic2" {
+  resource_group_name = azurerm_resource_group.rg1.name
+  location            = azurerm_resource_group.rg1.location
+
+  name = "nic2"
+
+  ip_configuration {
+    name                          = "private-ip2"
+    subnet_id                     = azurerm_subnet.subnet2.id
+    private_ip_address_allocation = "Static"
+    private_ip_address            = "10.0.0.140"
+  }
+}
+resource "azurerm_windows_virtual_machine" "vm1" {
+  resource_group_name = azurerm_resource_group.rg1.name
+  location            = azurerm_resource_group.rg1.location
+
+  name = "vm1"
+  size = "Standard_DS1_v2"
+
+  admin_username = "azureuser"
+  admin_password = var.admin_password
+
+  network_interface_ids = [azurerm_network_interface.nic1.id]
+
+  source_image_reference {
+    publisher = "MicrosoftWindowsServer"
+    offer     = "WindowsServer"
+    sku       = "2022-datacenter"
+    version   = "latest"
+
+  }
+
+  os_disk {
+    caching              = "ReadWrite"
+    storage_account_type = "Standard_LRS"
+  }
+
+
+
+}
+resource "azurerm_windows_virtual_machine" "vm2" {
+  resource_group_name = azurerm_resource_group.rg1.name
+  location            = azurerm_resource_group.rg1.location
+
+  name = "vm2"
+  size = "Standard_DS1_v2"
+
+  network_interface_ids = [azurerm_network_interface.nic2.id]
+
+  admin_username = "azureuser"
+  admin_password = var.admin_password
 
   os_disk {
     caching              = "ReadWrite"
@@ -77,11 +144,14 @@ resource "azurerm_linux_virtual_machine" "vm" {
   }
 
   source_image_reference {
-    publisher = "Canonical"
-    offer     = "ubuntu-24_04-lts"
-    sku       = "server"
+    publisher = "MicrosoftWindowsServer"
+    offer     = "WindowsServer"
+    sku       = "2022-datacenter"
     version   = "latest"
   }
-
 }
 
+variable "admin_password" {
+  type      = string
+  sensitive = true
+}
